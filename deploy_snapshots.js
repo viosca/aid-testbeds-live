@@ -79,7 +79,7 @@ function parseArgs() {
         modScenario: process.env.AID_SCENARIO_MODULES || "",
         optScenario: process.env.AID_SCENARIO_GETOPT || "",
         ecPath: process.env.AID_PATH_ENTITY_CARDS || path.resolve(__dirname, "../Entity-Cards/src/library.js"),
-        iePath: process.env.AID_PATH_INNER_ENTITY || path.resolve(__dirname, "../Inner-Entity/dist/inner-self-minds-only.js"),
+        iePath: process.env.AID_PATH_INNER_ENTITY || path.resolve(__dirname, "../Inner-Entity/src/library.js"),
         modPath: process.env.AID_PATH_MODULES || path.resolve(__dirname, "../aid-modules/library-aid-modules.js"),
         optPath: process.env.AID_PATH_GETOPT || path.resolve(__dirname, "../aid-getopt/library-aid-getopt.js"),
         targets: new Set()
