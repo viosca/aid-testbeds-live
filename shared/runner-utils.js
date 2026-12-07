@@ -2,6 +2,7 @@
  * AID-Testbeds-Live: Common Testbed Runner Utilities
  */
 
+const fs = require("fs");
 const crypto = require("crypto");
 
 async function sleep(ms) {
@@ -14,9 +15,14 @@ async function sendTurn(client, advId, advShortId, text, type = "do") {
     await client.actionRequest({ adventureId: advId, type, text, key });
 
     for (let i = 0; i < 40; i++) {
-        await sleep(1000);
+        await sleep(1500);
         const chk = await client.checkActionRequest({ adventureId: advId, key });
-        if (!chk.isProcessing) break;
+        if (!chk.isProcessing && chk.processingState !== "request_received") {
+            if (chk.processingState === "failed") {
+                throw new Error(`AID actionRequest failed for [${type}] "${text}"`);
+            }
+            break;
+        }
     }
 
     const updated = await client.getAdventure(advShortId);
@@ -25,6 +31,38 @@ async function sendTurn(client, advId, advShortId, text, type = "do") {
         console.log(`  <<< [${a.type}]: ${a.text.trim()}`);
     }
     return updated;
+}
+
+async function createDraftTestbed(client, { title, prompt, libPath, inputPath, contextPath, outputPath }) {
+    const scnRes = await client.createScenario({
+        title,
+        description: "Ephemeral pre-publish draft regression testbed (safe to delete).",
+        prompt,
+        scriptsEnabled: true
+    });
+    const hostId = scnRes.scenario.shortId;
+    await client.updateScenarioScripts(hostId, {
+        sharedLibrary: fs.readFileSync(libPath, "utf8"),
+        onInput: fs.readFileSync(inputPath, "utf8"),
+        onModelContext: fs.readFileSync(contextPath, "utf8"),
+        onOutput: fs.readFileSync(outputPath, "utf8")
+    });
+    const play = await client.playAdventure(hostId, { viewPublished: false });
+    const adv = play.adventure;
+    return { hostId, adv };
+}
+
+async function cleanupDraftTestbed(client, { hostId, adv }) {
+    if (process.argv.includes("--keep")) {
+        console.log(`\n  [--keep] Preserving scenario ${hostId} and adventure ${adv?.shortId}`);
+        return;
+    }
+    if (adv?.shortId) {
+        try { await client.deleteAdventure(adv.shortId); } catch (_) {}
+    }
+    if (hostId) {
+        try { await client.deleteScenario(hostId); } catch (_) {}
+    }
 }
 
 async function driveContinues(client, advId, advShortId, maxTurns = 6) {
@@ -41,5 +79,7 @@ async function driveContinues(client, advId, advShortId, maxTurns = 6) {
 module.exports = {
     sleep,
     sendTurn,
-    driveContinues
+    driveContinues,
+    createDraftTestbed,
+    cleanupDraftTestbed
 };

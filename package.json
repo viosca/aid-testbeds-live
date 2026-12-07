@@ -6,6 +6,10 @@
   "scripts": {
     "test": "npm run testbed:triad",
     "test:all": "npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall",
+    "test:prepublish": "npm run testbed:am && npm run testbed:ec && npm run testbed:ie",
+    "testbed:am": "node testbeds/aid-modules/run.js",
+    "testbed:ec": "node testbeds/entity-cards/run.js",
+    "testbed:ie": "node testbeds/inner-entity/run.js",
     "testbed:triad": "node testbeds/triad-waterfall/run.js",
     "testbed:autocards": "node testbeds/autocards/run.js",
     "testbed:waterfall": "node testbeds/waterfall/run.js"
