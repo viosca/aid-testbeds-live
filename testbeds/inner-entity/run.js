@@ -35,6 +35,15 @@ async function main() {
         let last = (res.actionWindow || []).slice(-1)[0]?.text || "";
         assert(last.includes("/IE version -> Inner Entity"), `Expected /ie -v output, got: ${last}`);
 
+        // Story-mode command check: newline-separated response and no leakage on next continue
+        res = await sendTurn(client, adv.id, adv.shortId, "/ie -v", "story");
+        last = (res.actionWindow || []).slice(-1)[0]?.text || "";
+        assert(/^\s*\/IE version -> Inner Entity/.test(last) && last.startsWith("\n"), `Expected newline-prefixed Story-mode /IE version output, got: ${JSON.stringify(last)}`);
+
+        res = await sendTurn(client, adv.id, adv.shortId, "", "continue");
+        last = (res.actionWindow || []).slice(-1)[0]?.text || "";
+        assert(!/\/ie\b|\/IE version/i.test(last), `Story-mode /ie leaked into next continue prose: ${last}`);
+
         res = await sendTurn(client, adv.id, adv.shortId, "/ie -h");
         last = (res.actionWindow || []).slice(-1)[0]?.text || "";
         assert(last.includes("--add") && last.includes("--think") && last.includes("--cancel"), `Expected updated /ie -h help, got: ${last}`);
