@@ -106,15 +106,15 @@ Layer 1: AI Dungeon Platform Drivers
 - **Session 3.1.1 — Reorganize Folders & Replace `shared/runner-utils.js`**
   - [x] Update `package.json` to depend on `aid-testlib` (and remove direct `"aid-connector": "file:../aid-connector"`, switching to `"^0.2.0"` for `deploy_snapshots.js`).
   - [x] Create `live/`, `unit/`, and `examples/` directories.
-  - [ ] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity` [x]) and `shared/runner-utils.js` once Session 3.2.1 is verified.
+  - [x] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity`) and `shared/runner-utils.js`.
   - [ ] Rename repo / remote `aid-testbeds-live` → `aid-testbeds` and update `README.md` + `package.json` scripts.
 
 ### Milestone 3.2: Migrate Multi-Script Live Cascades (`live/`)
 - **Session 3.2.1 — Configurable Waterfall Cascades**
-  - [ ] Migrate `triad-waterfall` and `cscp-grand-waterfall` to `live/` using `createCascadeTestbed` with configurable MUT vs. supporting-script slot overrides (CLI/env config for `local` path vs. `scenario` `shortId`).
-  - [ ] Ensure `viewPublished: false` is enforced across `triad-waterfall` and `autocards`.
-  - [ ] Migrate `autocards` and `waterfall` to `live/` using `aid-testlib/live` (`runSuite`, `createTestRecorder`).
-  - [ ] Run all `live/` cascades and verify `"Test Results"` cards & assertions pass.
+  - [x] Migrate `triad-waterfall` and `cscp-grand-waterfall` to `live/` using `createCascadeTestbed` with configurable MUT vs. supporting-script slot overrides (`live/slot-config.js` supporting CLI/env `local` path vs. `scenario` `shortId`).
+  - [x] Ensure `viewPublished: false` is enforced across `triad-waterfall` and `autocards`.
+  - [x] Migrate `autocards` and `waterfall` to `live/` using `aid-testlib/live` (`runSuite`, `createCascadeTestbed`, `createTestRecorder`).
+  - [ ] Verify live runs for `triad-waterfall`, `waterfall`, and `cscp-grand-waterfall` (`autocards` verified live via `--all-local --ephemeral`).
 
 ### Milestone 3.3: Multi-Script Offline Cascade Unit Tests (`unit/`) & Creator `examples/`
 - **Session 3.3.1 — Add `unit/` Cascades & `examples/` Templates**

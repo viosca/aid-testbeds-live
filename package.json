@@ -5,10 +5,11 @@
   "main": "live/triad-waterfall/run.js",
   "scripts": {
     "test": "npm run testbed:triad",
-    "test:all": "npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall",
-    "testbed:triad": "node testbeds/triad-waterfall/run.js",
-    "testbed:autocards": "node testbeds/autocards/run.js",
-    "testbed:waterfall": "node testbeds/waterfall/run.js"
+    "test:all": "npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall && npm run testbed:grand",
+    "testbed:triad": "node live/triad-waterfall/run.js",
+    "testbed:autocards": "node live/autocards/run.js",
+    "testbed:waterfall": "node live/waterfall/run.js",
+    "testbed:grand": "node live/cscp-grand-waterfall/run.js"
   },
   "keywords": [
     "ai-dungeon",
