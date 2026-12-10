@@ -52,10 +52,10 @@ Layer 1: AI Dungeon Platform Drivers
   - [x] **Optional hooks:** Allow `{ sharedLibrary, onInput, onModelContext, onOutput }` in `createDraftTestbed` to accept `{ file }` or `{ code }` (or path strings) and default omitted hooks to `""`.
   - [x] **Draft-mode enforcement & `--ephemeral`:** Default `viewPublished: false` in `playAdventure` and track created scenario IDs for `--ephemeral` cleanup in `cleanup()`.
 - **Session 1.2.2 — Assertions, `runSuite`, & `createCascadeTestbed`**
-  - [ ] Implement `runSuite(name, config, fn)` wrapper handling setup, `try/catch/finally`, `writeResultsCard`, and `process.exitCode`.
-  - [ ] Implement assertion helpers: `sendAndExpect`, `findCard`, `assertNoLeak`.
-  - [ ] Implement `createCascadeTestbed(client, { key, title, prompt, slots, ... })` supporting per-slot `{ type: "local", hooks }` (deployed to state-tracked/ephemeral draft scenarios) and `{ type: "scenario", shortId }` (attached directly), wired in waterfall order.
-  - [ ] Add unit tests (mocked `AIDClient`) verifying timeout errors, optional hooks, per-key state files, and ephemeral cleanup.
+  - [x] Implement `runSuite(name, config, fn)` wrapper handling setup, `try/catch/finally`, `writeResultsCard`, and `process.exitCode`.
+  - [x] Implement assertion helpers: `sendAndExpect`, `findCard`, `assertNoLeak`.
+  - [x] Implement `createCascadeTestbed(client, { key, title, prompt, slots, ... })` supporting per-slot `{ type: "local", hooks }` (deployed to state-tracked/ephemeral draft scenarios) and `{ type: "scenario", shortId }` (attached directly), wired in waterfall order.
+  - [x] Add unit tests (mocked `AIDClient`) verifying timeout errors, optional hooks, per-key state files, and ephemeral cleanup.
 
 ### Milestone 1.3: `aid-test/unit` Offline VM Harness
 - **Session 1.3.1 — Extract QuickJS-Faithful VM Simulator**
