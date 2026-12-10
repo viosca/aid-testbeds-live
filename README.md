@@ -1,4 +1,4 @@
-# 🧪 AID-Testbeds (`aid-testbeds-live`)
+# 🧪 AID-Testbeds
 
 ![AID-Testbeds Hero Banner](assets/hero-banner.jpg)
 

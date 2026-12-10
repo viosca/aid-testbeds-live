@@ -107,7 +107,7 @@ Layer 1: AI Dungeon Platform Drivers
   - [x] Update `package.json` to depend on `aid-testlib` (and remove direct `"aid-connector": "file:../aid-connector"`, switching to `"^0.2.0"` for `deploy_snapshots.js`).
   - [x] Create `live/`, `unit/`, and `examples/` directories.
   - [x] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity`) and `shared/runner-utils.js`.
-  - [x] Update `README.md` + `package.json` scripts (actual local/GitHub folder rename `aid-testbeds-live` → `aid-testbeds` deferred until merge/completion).
+  - [x] Update `README.md`, `package.json` (`"name": "aid-testbeds"`), and GitHub repo/remote (`viosca/aid-testbeds-live` → `viosca/aid-testbeds`; local folder rename deferred until IDE workspace closes).
 
 ### Milestone 3.2: Migrate Multi-Script Live Cascades (`live/`)
 - **Session 3.2.1 — Configurable Waterfall Cascades**

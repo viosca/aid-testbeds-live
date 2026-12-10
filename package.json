@@ -1,5 +1,5 @@
 {
-  "name": "aid-testbeds-live",
+  "name": "aid-testbeds",
   "version": "1.0.0",
   "description": "Automated end-to-end live interactive playtest suite and multi-script testbeds for AI Dungeon",
   "main": "live/triad-waterfall/run.js",
