@@ -43,7 +43,7 @@ function loadLocalEnv() {
 loadLocalEnv();
 
 const { AIDClient } = require("aid-connector");
-const { sleep } = require("./shared/runner-utils");
+const { sleep } = require("aid-testlib/live");
 
 function parseAidDescription(filePath) {
     if (!fs.existsSync(filePath)) return null;

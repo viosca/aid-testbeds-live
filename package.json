@@ -2,14 +2,10 @@
   "name": "aid-testbeds-live",
   "version": "1.0.0",
   "description": "Automated end-to-end live interactive playtest suite and multi-script testbeds for AI Dungeon",
-  "main": "testbeds/triad-waterfall/run.js",
+  "main": "live/triad-waterfall/run.js",
   "scripts": {
     "test": "npm run testbed:triad",
     "test:all": "npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall",
-    "test:prepublish": "npm run testbed:am && npm run testbed:ec && npm run testbed:ie",
-    "testbed:am": "node testbeds/aid-modules/run.js",
-    "testbed:ec": "node testbeds/entity-cards/run.js",
-    "testbed:ie": "node testbeds/inner-entity/run.js",
     "testbed:triad": "node testbeds/triad-waterfall/run.js",
     "testbed:autocards": "node testbeds/autocards/run.js",
     "testbed:waterfall": "node testbeds/waterfall/run.js"
@@ -27,6 +23,7 @@
   "author": "Randy Viosca (@Random_Variable on AI Dungeon)",
   "license": "MIT",
   "dependencies": {
-    "aid-connector": "file:../aid-connector"
+    "aid-connector": "^0.2.0",
+    "aid-testlib": "^0.1.0"
   }
 }

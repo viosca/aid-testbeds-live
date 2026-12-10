@@ -104,9 +104,9 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 3.1: Restructure Directory Layout & Dependencies
 - **Session 3.1.1 — Reorganize Folders & Replace `shared/runner-utils.js`**
-  - [ ] Update `package.json` to depend on `aid-testlib` (and remove direct `"aid-connector": "file:../aid-connector"` if only needed via `aid-testlib/live` or `deploy_snapshots.js`).
-  - [ ] Create `live/`, `unit/`, and `examples/` directories.
-  - [ ] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity`) and `shared/runner-utils.js` once Phase 2 is verified.
+  - [x] Update `package.json` to depend on `aid-testlib` (and remove direct `"aid-connector": "file:../aid-connector"`, switching to `"^0.2.0"` for `deploy_snapshots.js`).
+  - [x] Create `live/`, `unit/`, and `examples/` directories.
+  - [ ] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity` [x]) and `shared/runner-utils.js` once Session 3.2.1 is verified.
   - [ ] Rename repo / remote `aid-testbeds-live` → `aid-testbeds` and update `README.md` + `package.json` scripts.
 
 ### Milestone 3.2: Migrate Multi-Script Live Cascades (`live/`)
