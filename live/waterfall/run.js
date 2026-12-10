@@ -3,61 +3,29 @@
 /**
  * Dual-Script Waterfall Deployment Mode Live Regression
  * Verifies sequential script execution across both deployment topologies:
- *   - Case 1: Built-in Host Router (AID-Modules + Getopt) + Attached Entity-Cards
- *   - Case 3: Blank Host + Dual Attached Scripts (AID-Getopt -> Entity-Cards)
+ *   - Case 1: Built-in Host AID-Modules + Attached Entity-Cards
+ *   - Case 3: Blank Host + Dual Attached Scripts (AID-Modules -> Entity-Cards)
  */
 
-const fs = require("fs");
 const path = require("path");
-const assert = require("assert");
 const {
     sendTurn,
     sendAndExpect,
     assertCard,
     runSuite
 } = require("aid-testlib/live");
-const { resolveSlotSpec } = require("../slot-config");
+const { resolveSlotSpec, buildLocalHooks, getArgValue } = require("../slot-config");
 
-const REPOS_ROOT = path.resolve(__dirname, "../..");
+const REPOS_ROOT = path.resolve(__dirname, "../../..");
 
 function buildCase1HostHooks() {
-    const amDir = process.env.AID_SLOT_AM_DIR || path.join(REPOS_ROOT, "aid-modules");
-    const getoptDir = process.env.AID_SLOT_GETOPT_DIR || path.join(REPOS_ROOT, "aid-getopt");
-
-    const modLib = fs.readFileSync(path.join(amDir, "library-aid-modules.js"), "utf8");
-    let getoptLib = fs.readFileSync(path.join(getoptDir, "examples/library-sandbox.js"), "utf8");
-    const splitStart = getoptLib.indexOf("// Command 1: /roll");
-    const splitEnd = getoptLib.indexOf("// Command 4: /help");
-    if (splitStart !== -1 && splitEnd !== -1) {
-        getoptLib = getoptLib.slice(0, splitStart) + getoptLib.slice(splitEnd);
-    }
-
-    const glueCode = `
-if (typeof globalThis !== "undefined" && globalThis.AID) {
-    if (globalThis.AID_MODULES) {
-        for (const [key, rawRec] of Object.entries(globalThis.AID_MODULES)) {
-            if (rawRec && typeof rawRec === "object" && !globalThis.AID.has(key)) {
-                globalThis.AID.register(rawRec);
-            }
-        }
-    }
-    if (typeof globalThis.AID.slashCommand === "function" && typeof app !== "undefined") {
-        globalThis.AID.slashCommand(app);
-    }
-}
-`;
-
-    return {
-        sharedLibrary: { code: [modLib, getoptLib, glueCode].join("\n") },
-        onInput: { code: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        text = GetoptSandbox("input", text);\n    }\n    return { text };\n};\nmodifier(text);` },
-        onModelContext: { code: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        [text, stop] = GetoptSandbox("context", text, stop);\n    }\n    return { text, stop };\n};\nmodifier(text);` },
-        onOutput: { code: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        text = GetoptSandbox("output", text);\n    }\n    return { text };\n};\nmodifier(text);` }
-    };
+    const amDir = getArgValue("--am-dir") || process.env.AID_SLOT_AM_DIR || path.join(REPOS_ROOT, "aid-modules");
+    return buildLocalHooks("am", amDir);
 }
 
 async function runCase1(ecSlot) {
     console.log("\n==================================================================");
-    console.log("  RUNNING CASE 1: Built-in Host Router + Attached Entity-Cards");
+    console.log("  RUNNING CASE 1: Built-in Host AID-Modules + Attached Entity-Cards");
     console.log("==================================================================");
 
     await runSuite("Waterfall Case 1 (Built-in + Attached)", {
@@ -70,11 +38,14 @@ async function runCase1(ecSlot) {
             slots: [ecSlot]
         }
     }, async ({ client, adv, step }) => {
-        await step("Upstream router interception (/aid-getopt --diag)", async () => {
-            await sendAndExpect(client, adv, "/aid-getopt --diag", "AID-Getopt System Diagnostics");
+        const advScripts = await client.getAdventureScripts(adv.shortId);
+        console.log("  Adventure scripts:", advScripts.map(s => `${s.shortId} [builtIn=${s.builtIn}, enabled=${s.enabled}, localEnabled=${s.localEnabled}]`).join(", "));
+
+        await step("Host interception (/aid-modules -v)", async () => {
+            await sendAndExpect(client, adv, "/aid-modules -v", /Active AI Dungeon Modules/i, { window: 2 });
         });
 
-        await step("Downstream card initialization (/ec)", async () => {
+        await step("Downstream attached card initialization (/ec)", async () => {
             await sendTurn(client, adv.id, adv.shortId, "/ec");
             await sendTurn(client, adv.id, adv.shortId, `/ec -loc "Oakhaven Post" / {A secluded timber outpost}`);
             await assertCard(
@@ -97,7 +68,7 @@ async function runCase1(ecSlot) {
     });
 }
 
-async function runCase3(routerSlot, ecSlot) {
+async function runCase3(amSlot, ecSlot) {
     console.log("\n==================================================================");
     console.log("  RUNNING CASE 3: Blank Host + Dual Attached Scripts");
     console.log("==================================================================");
@@ -108,11 +79,11 @@ async function runCase3(routerSlot, ecSlot) {
             title: "[TEST] Waterfall Case 3 Regression",
             description: "Case 3 Regression Scenario (viewPublished: false)",
             prompt: "The alpine wind sweeps over the snowfields.",
-            slots: [routerSlot, ecSlot]
+            slots: [amSlot, ecSlot]
         }
     }, async ({ client, adv, step }) => {
-        await step("Upstream attached router interception (/aid-getopt --diag)", async () => {
-            await sendAndExpect(client, adv, "/aid-getopt --diag", "AID-Getopt System Diagnostics");
+        await step("Attached Slot 1 interception (/aid-modules -v)", async () => {
+            await sendAndExpect(client, adv, "/aid-modules -v", /Active AI Dungeon Modules/i, { window: 2 });
         });
 
         await step("Cross-script routing (/ec)", async () => {
@@ -139,10 +110,10 @@ async function runCase3(routerSlot, ecSlot) {
 }
 
 async function main() {
-    const routerSlot = resolveSlotSpec("getopt");
+    const amSlot = resolveSlotSpec("am");
     const ecSlot = resolveSlotSpec("ec");
     await runCase1(ecSlot);
-    await runCase3(routerSlot, ecSlot);
+    await runCase3(amSlot, ecSlot);
     console.log("\n  🎉 ALL WATERFALL REGRESSION TESTS PASSED (CASE 1 & CASE 3)");
 }
 

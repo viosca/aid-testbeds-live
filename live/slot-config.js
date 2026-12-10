@@ -18,18 +18,6 @@ const SLOT_DEFS = {
             onOutput: "src/output.js"
         }
     },
-    getopt: {
-        envScenario: "AID_SCENARIO_GETOPT",
-        envDir: "AID_SLOT_GETOPT_DIR",
-        defaultDir: "aid-getopt",
-        title: "[TEST-Slot] AID-Getopt Router",
-        files: {
-            sharedLibrary: "examples/library-sandbox.js",
-            onInputCode: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        text = GetoptSandbox("input", text);\n    }\n    return { text };\n};\nmodifier(text);`,
-            onModelContextCode: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        [text, stop] = GetoptSandbox("context", text, stop);\n    }\n    return { text, stop };\n};\nmodifier(text);`,
-            onOutputCode: `const modifier = (text) => {\n    if (typeof GetoptSandbox === "function") {\n        text = GetoptSandbox("output", text);\n    }\n    return { text };\n};\nmodifier(text);`
-        }
-    },
     ec: {
         envScenario: "AID_SCENARIO_ENTITY_CARDS",
         envDir: "AID_SLOT_EC_DIR",
@@ -68,25 +56,16 @@ function hasFlag(flag) {
     return process.argv.includes(flag);
 }
 
-function buildLocalHooks(slotId, repoDir, opts = {}) {
+function buildLocalHooks(slotId, repoDir) {
     const def = SLOT_DEFS[slotId];
     if (!def) throw new Error(`Unknown slot id: ${slotId}`);
-
-    if (slotId === "ie" && opts.ieVariant === "minds-only") {
-        return {
-            sharedLibrary: path.join(repoDir, "dist/inner-self-minds-only.js"),
-            onInput: { code: `InnerEntity("input");\nconst modifier = (text) => {\n  return { text };\n};\nmodifier(text);` },
-            onModelContext: { code: `InnerEntity("context");\nconst modifier = (text) => {\n  return { text, stop };\n};\nmodifier(text);` },
-            onOutput: { code: `InnerEntity("output");\nconst modifier = (text) => {\n  return { text };\n};\nmodifier(text);` }
-        };
-    }
 
     const f = def.files;
     return {
         sharedLibrary: path.join(repoDir, f.sharedLibrary),
-        onInput: f.onInputCode ? { code: f.onInputCode } : path.join(repoDir, f.onInput),
-        onModelContext: f.onModelContextCode ? { code: f.onModelContextCode } : path.join(repoDir, f.onModelContext),
-        onOutput: f.onOutputCode ? { code: f.onOutputCode } : path.join(repoDir, f.onOutput)
+        onInput: path.join(repoDir, f.onInput),
+        onModelContext: path.join(repoDir, f.onModelContext),
+        onOutput: path.join(repoDir, f.onOutput)
     };
 }
 

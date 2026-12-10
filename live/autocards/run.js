@@ -2,7 +2,7 @@
 
 /**
  * Auto-Cards Autonomous NER & Context Injection Live Regression
- * Cascade: AID-Getopt Router -> Entity-Cards
+ * Cascade: AID-Modules -> Entity-Cards
  */
 
 const assert = require("assert");
@@ -17,27 +17,27 @@ const {
 const { resolveSlotSpec } = require("../slot-config");
 
 async function main() {
-    const routerSlot = resolveSlotSpec("getopt");
+    const amSlot = resolveSlotSpec("am");
     const ecSlot = resolveSlotSpec("ec");
 
     console.log("==================================================================");
-    console.log("  TESTBED: AUTONOMOUS CARD GENERATION & CONTEXT INJECTION");
-    console.log("  Cascade: AID-Getopt Router -> Entity-Cards");
+    console.log("  TESTBED: AUTONOMOUS CARD GENERATION & CSCP CASCADE");
+    console.log("  Cascade: AID-Modules -> Entity-Cards");
     console.log("==================================================================");
 
     await runSuite("Auto-Cards Autonomous NER Cascade", {
         cascade: {
             key: "autocards_ner",
-            title: "[TEST] Autonomous NER & Context Injection",
+            title: "[TEST] Autonomous NER & CSCP Cascade",
             description: "Testing passive entity detection and cascade coexistence (viewPublished: false)",
             prompt: "The cold mountain wind howls across the snowy ridge.",
-            slots: [routerSlot, ecSlot]
+            slots: [amSlot, ecSlot]
         }
     }, async ({ client, bed, adv, step }) => {
         console.log(`  Draft Adventure: ${adv.shortId} (Host Scenario: ${bed.hostId})`);
 
-        await step("Upstream Router active alongside Entity-Cards", async () => {
-            await sendAndExpect(client, adv, "/aid-getopt --diag", "AID-Getopt System Diagnostics");
+        await step("Slot 1 AID-Modules active alongside Entity-Cards", async () => {
+            await sendAndExpect(client, adv, "/aid-modules -v", /aid-modules/i, { window: 2 });
         });
 
         await step("Initialize & tune Auto-Cards SysConfig", async () => {

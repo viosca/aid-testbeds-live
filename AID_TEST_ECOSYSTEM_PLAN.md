@@ -114,7 +114,7 @@ Layer 1: AI Dungeon Platform Drivers
   - [x] Migrate `triad-waterfall` and `cscp-grand-waterfall` to `live/` using `createCascadeTestbed` with configurable MUT vs. supporting-script slot overrides (`live/slot-config.js` supporting CLI/env `local` path vs. `scenario` `shortId`).
   - [x] Ensure `viewPublished: false` is enforced across `triad-waterfall` and `autocards`.
   - [x] Migrate `autocards` and `waterfall` to `live/` using `aid-testlib/live` (`runSuite`, `createCascadeTestbed`, `createTestRecorder`).
-  - [ ] Verify live runs for `triad-waterfall`, `waterfall`, and `cscp-grand-waterfall` (`autocards` verified live via `--all-local --ephemeral`).
+  - [x] Run all `live/` cascades (`triad-waterfall`, `waterfall`, `cscp-grand-waterfall`, `autocards`) and verify `"Test Results"` cards & assertions pass.
 
 ### Milestone 3.3: Multi-Script Offline Cascade Unit Tests (`unit/`) & Creator `examples/`
 - **Session 3.3.1 — Add `unit/` Cascades & `examples/` Templates**
