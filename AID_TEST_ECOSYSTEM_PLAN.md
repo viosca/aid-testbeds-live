@@ -129,8 +129,8 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 4.1: Audit & Align Transport Boundary
 - **Session 4.1.1 — Map `driver-aid` Operations to `aid-connector`**
-  - [ ] Inventory all AID GraphQL queries, mutations, and auth flows in `schemanix`'s `driver-aid` vs. `aid-connector`.
-  - [ ] Identify any missing `aid-connector` methods or `.d.ts` type definitions needed by `schemanix` (TypeScript + Vitest).
+  - [x] Inventory all AID GraphQL queries, mutations, and auth flows in `schemanix`'s `driver-aid` vs. `aid-connector`.
+  - [x] Identify any missing `aid-connector` methods or `.d.ts` type definitions needed by `schemanix` (TypeScript + Vitest).
 - **Session 4.1.2 — Delegate `driver-aid` API Calls to `aid-connector`**
   - [ ] Update `aid-connector` `.d.ts` / exports if needed and publish/link.
   - [ ] Refactor `driver-aid` to call `aid-connector` for AID API/auth while keeping MCP/schema/browser-specific logic in `schemanix`.
