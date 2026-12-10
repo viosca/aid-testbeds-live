@@ -132,6 +132,6 @@ Layer 1: AI Dungeon Platform Drivers
   - [x] Inventory all AID GraphQL queries, mutations, and auth flows in `schemanix`'s `driver-aid` vs. `aid-connector`.
   - [x] Identify any missing `aid-connector` methods or `.d.ts` type definitions needed by `schemanix` (TypeScript + Vitest).
 - **Session 4.1.2 — Delegate `driver-aid` API Calls to `aid-connector`**
-  - [ ] Update `aid-connector` `.d.ts` / exports if needed and publish/link.
-  - [ ] Refactor `driver-aid` to call `aid-connector` for AID API/auth while keeping MCP/schema/browser-specific logic in `schemanix`.
-  - [ ] Run `schemanix` Vitest suite (`vitest.config.ts`) to verify zero regressions.
+  - [x] Update `aid-connector` (`v0.2.1`) `queries.js` / `sdk.js` / `sdk.d.ts` with `saveSettings` and `imageLibrary` methods (ready to publish to npmjs).
+  - [x] Refactor `driver-aid` (`AidDriver.ts` & `images.ts`) to delegate `saveSettings` and all `imageLibrary` calls to `aid-connector`.
+  - [x] Run `schemanix` typecheck, build, and Vitest suite (`103/103` tests passed).
