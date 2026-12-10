@@ -91,10 +91,10 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 2.3: `Inner-Entity`
 - **Session 2.3.1 — Migrate `Inner-Entity/unittest/` (or `test/`)**
-  - [ ] Add `aid-testlib` (`devDependency`) to `Inner-Entity/package.json` with `"test"` and `"test:live"` scripts.
-  - [ ] Move live pre-publish regression from `aid-testbeds-live/testbeds/inner-entity/run.js` into `Inner-Entity` using `aid-testlib/live`.
-  - [ ] Refactor duplicated VM setup in `Inner-Entity/unittest/` to use `aid-testlib/unit`.
-  - [ ] Run both `npm test` and `npm run test:live` in `Inner-Entity` and verify pass.
+  - [x] Add `aid-testlib` (`devDependency`) to `Inner-Entity/package.json` with `"test"` and `"test:live"` scripts.
+  - [x] Move live pre-publish regression from `aid-testbeds-live/testbeds/inner-entity/run.js` into `Inner-Entity` using `aid-testlib/live`.
+  - [x] Refactor duplicated VM setup in `Inner-Entity/unittest/` to use `aid-testlib/unit`.
+  - [x] Run both `npm test` and `npm run test:live` in `Inner-Entity` and verify pass.
 
 ---
 
