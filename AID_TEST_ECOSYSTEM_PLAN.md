@@ -67,7 +67,7 @@ Layer 1: AI Dungeon Platform Drivers
 ### Milestone 1.4: Publish `aid-testlib`
 - **Session 1.4.1 — Local Linking & npmjs Release**
   - [x] Verify `aid-testlib` locally via `file:../aid-testlib` (both unit and live on `aid-modules`).
-  - [ ] Publish `aid-testlib@0.1.0` to npmjs (alongside ensuring `aid-connector` is up to date on npmjs).
+  - [x] Publish `aid-testlib@0.1.0` to npmjs (alongside ensuring `aid-connector` is up to date on npmjs).
 
 ---
 
@@ -77,7 +77,7 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 2.1: `aid-modules`
 - **Session 2.1.1 — Migrate `aid-modules/test/`**
-  - [ ] Add `aid-testlib` (`devDependency`, `"^0.1.0"`) to `aid-modules/package.json` with `"test"` (unit) and `"test:live"` scripts.
+  - [x] Add `aid-testlib` (`devDependency`, `"^0.1.0"`) to `aid-modules/package.json` with `"test"` (unit) and `"test:live"` scripts.
   - [x] Move live pre-publish regression from `aid-testbeds-live/testbeds/aid-modules/run.js` into `aid-modules/test/live/run.js` using `aid-testlib/live` (`runSuite`, `sendAndExpect`).
   - [x] Refactor `aid-modules/test/test_cscp.js` (where helpful) to use `aid-testlib/unit`.
   - [x] Run both `npm test` and `npm run test:live` in `aid-modules` and verify pass.
