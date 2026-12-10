@@ -40,17 +40,17 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 1.1: Repository & Package Scaffolding
 - **Session 1.1.1 — Initialize `aid-test` Repo & Exports**
-  - [ ] Create `C:\git\aid-test` repository with `package.json` (`"exports": { "./unit": "./src/unit/index.js", "./live": "./src/live/index.js" }`).
-  - [ ] Configure `aid-connector` as an optional `peerDependency` (and `devDependency` for local tests).
-  - [ ] Add `README.md`, `LICENSE` (MIT), `.gitignore` (ignoring `.env`, `.testbed-state*.json`, `node_modules`).
+  - [x] Create `C:\git\aid-test` repository with `package.json` (`"exports": { "./unit": "./src/unit/index.js", "./live": "./src/live/index.js" }`).
+  - [x] Configure `aid-connector` as an optional `peerDependency` (and `devDependency` for local tests).
+  - [x] Add `README.md`, `LICENSE` (MIT), `.gitignore` (ignoring `.env`, `.testbed-state*.json`, `node_modules`).
 
 ### Milestone 1.2: `aid-test/live` Core Harness (Fixing Audit Findings)
 - **Session 1.2.1 — Port & Harden `runner-utils.js` into `src/live/`**
-  - [ ] Port `sendTurn`, `driveContinues`, `getRepoBuildMeta`, and `createTestRecorder` from `aid-testbeds-live/shared/runner-utils.js`.
-  - [ ] **Fix silent timeout:** Throw an explicit timeout error in `sendTurn` when `checkActionRequest` polling exhausts `maxPolls`.
-  - [ ] **Fix state path & concurrency:** Default `.testbed-state.<key>.json` (or `statePath` option) relative to `process.cwd()`, avoiding writes into `node_modules` and concurrent key clobbering.
-  - [ ] **Optional hooks:** Allow `{ sharedLibrary, onInput, onModelContext, onOutput }` in `createDraftTestbed` to accept `{ file }` or `{ code }` (or path strings) and default omitted hooks to `""`.
-  - [ ] **Draft-mode enforcement & `--ephemeral`:** Default `viewPublished: false` in `playAdventure` and track created scenario IDs for `--ephemeral` cleanup in `cleanup()`.
+  - [x] Port `sendTurn`, `driveContinues`, `getRepoBuildMeta`, and `createTestRecorder` from `aid-testbeds-live/shared/runner-utils.js`.
+  - [x] **Fix silent timeout:** Throw an explicit timeout error in `sendTurn` when `checkActionRequest` polling exhausts `maxPolls`.
+  - [x] **Fix state path & concurrency:** Default `.testbed-state.<key>.json` (or `statePath` option) relative to `process.cwd()`, avoiding writes into `node_modules` and concurrent key clobbering.
+  - [x] **Optional hooks:** Allow `{ sharedLibrary, onInput, onModelContext, onOutput }` in `createDraftTestbed` to accept `{ file }` or `{ code }` (or path strings) and default omitted hooks to `""`.
+  - [x] **Draft-mode enforcement & `--ephemeral`:** Default `viewPublished: false` in `playAdventure` and track created scenario IDs for `--ephemeral` cleanup in `cleanup()`.
 - **Session 1.2.2 — Assertions, `runSuite`, & `createCascadeTestbed`**
   - [ ] Implement `runSuite(name, config, fn)` wrapper handling setup, `try/catch/finally`, `writeResultsCard`, and `process.exitCode`.
   - [ ] Implement assertion helpers: `sendAndExpect`, `findCard`, `assertNoLeak`.
