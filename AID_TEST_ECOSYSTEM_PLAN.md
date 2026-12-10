@@ -59,10 +59,10 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 1.3: `aid-test/unit` Offline VM Harness
 - **Session 1.3.1 — Extract QuickJS-Faithful VM Simulator**
-  - [ ] Design `createSlotVM(shared, slotState)` modeling isolated per-slot `state`/`globalThis` and shared `storyCards`, `history`, `info`, `log`.
-  - [ ] Match AI Dungeon QuickJS quirks (`addStoryCard` 1-arg vs 5-arg signatures, `removeStoryCard`, `stop` global mutation, `history` item shape).
-  - [ ] Implement `runHookCascade(slots, hookName, text, stop)` for single-slot and multi-slot (`input` → `context` → `output`) execution.
-  - [ ] Add self-tests in `aid-test` verifying slot isolation and hook propagation.
+  - [x] Design `createSlotVM(shared, slotState)` modeling isolated per-slot `state`/`globalThis` and shared `storyCards`, `history`, `info`, `log`.
+  - [x] Match AI Dungeon QuickJS quirks (`addStoryCard` 1-arg vs 5-arg signatures, `removeStoryCard`, `stop` global mutation, `history` item shape).
+  - [x] Implement `runHookCascade(slots, hookName, text, stop)` for single-slot and multi-slot (`input` → `context` → `output`) execution.
+  - [x] Add self-tests in `aid-test` verifying slot isolation and hook propagation.
 
 ### Milestone 1.4: Publish `aid-test`
 - **Session 1.4.1 — Local Linking & npmjs Release**
