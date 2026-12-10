@@ -84,10 +84,10 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 2.2: `Entity-Cards`
 - **Session 2.2.1 — Migrate `Entity-Cards/test/`**
-  - [ ] Add `aid-testlib` (`devDependency`) to `Entity-Cards/package.json` with `"test"` and `"test:live"` scripts.
-  - [ ] Move live pre-publish regression from `aid-testbeds-live/testbeds/entity-cards/run.js` into `Entity-Cards/test/live/run.js` using `aid-testlib/live`.
-  - [ ] Replace duplicated `createSlotVM` in `Entity-Cards/test/test_cscp_entity_cards.js` with `aid-testlib/unit`.
-  - [ ] Run both `npm test` and `npm run test:live` in `Entity-Cards` and verify pass.
+  - [x] Add `aid-testlib` (`devDependency`) to `Entity-Cards/package.json` with `"test"` and `"test:live"` scripts.
+  - [x] Move live pre-publish regression from `aid-testbeds-live/testbeds/entity-cards/run.js` into `Entity-Cards/test/live/run.js` using `aid-testlib/live`.
+  - [x] Replace duplicated `createSlotVM` in `Entity-Cards/test/test_cscp_entity_cards.js` with `aid-testlib/unit`.
+  - [x] Run both `npm test` and `npm run test:live` in `Entity-Cards` and verify pass.
 
 ### Milestone 2.3: `Inner-Entity`
 - **Session 2.3.1 — Migrate `Inner-Entity/unittest/` (or `test/`)**
