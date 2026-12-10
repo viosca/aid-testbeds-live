@@ -107,7 +107,7 @@ Layer 1: AI Dungeon Platform Drivers
   - [x] Update `package.json` to depend on `aid-testlib` (and remove direct `"aid-connector": "file:../aid-connector"`, switching to `"^0.2.0"` for `deploy_snapshots.js`).
   - [x] Create `live/`, `unit/`, and `examples/` directories.
   - [x] Remove migrated single-app suites (`testbeds/aid-modules`, `testbeds/entity-cards`, `testbeds/inner-entity`) and `shared/runner-utils.js`.
-  - [ ] Rename repo / remote `aid-testbeds-live` → `aid-testbeds` and update `README.md` + `package.json` scripts.
+  - [x] Update `README.md` + `package.json` scripts (actual local/GitHub folder rename `aid-testbeds-live` → `aid-testbeds` deferred until merge/completion).
 
 ### Milestone 3.2: Migrate Multi-Script Live Cascades (`live/`)
 - **Session 3.2.1 — Configurable Waterfall Cascades**
@@ -118,8 +118,8 @@ Layer 1: AI Dungeon Platform Drivers
 
 ### Milestone 3.3: Multi-Script Offline Cascade Unit Tests (`unit/`) & Creator `examples/`
 - **Session 3.3.1 — Add `unit/` Cascades & `examples/` Templates**
-  - [ ] Add multi-script VM cascade tests in `unit/` using `aid-testlib/unit` (e.g., CSCP multi-slot handoff, Router → EC → IE hook waterfall) runnable with zero network calls.
-  - [ ] Create `examples/minimal/` (annotated copy-paste template for external creators) and link `README.md` to `aid-modules/test`, `Entity-Cards/test`, and `Inner-Entity/unittest` as real-world references.
+  - [x] Add multi-script VM cascade tests in `unit/cascade-waterfall.test.js` using `aid-testlib/unit` (CSCP multi-slot handoff, AM → EC → IE & AM → IE → EC waterfalls) runnable with zero network calls.
+  - [x] Create `examples/minimal/` (annotated copy-paste template for external creators) and link `README.md` to `aid-modules/test`, `Entity-Cards/test`, and `Inner-Entity/unittest` as real-world references.
 
 ---
 

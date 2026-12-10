@@ -4,8 +4,10 @@
   "description": "Automated end-to-end live interactive playtest suite and multi-script testbeds for AI Dungeon",
   "main": "live/triad-waterfall/run.js",
   "scripts": {
-    "test": "npm run testbed:triad",
-    "test:all": "npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall && npm run testbed:grand",
+    "test": "npm run test:unit",
+    "test:unit": "node unit/cascade-waterfall.test.js",
+    "test:live": "npm run testbed:triad",
+    "test:all": "npm run test:unit && npm run testbed:triad && npm run testbed:autocards && npm run testbed:waterfall && npm run testbed:grand",
     "testbed:triad": "node live/triad-waterfall/run.js",
     "testbed:autocards": "node live/autocards/run.js",
     "testbed:waterfall": "node live/waterfall/run.js",
