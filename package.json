@@ -27,6 +27,6 @@
   "license": "MIT",
   "dependencies": {
     "aid-connector": "^0.2.0",
-    "aid-testlib": "^0.1.0"
+    "aid-testlib": "^0.1.1"
   }
 }
